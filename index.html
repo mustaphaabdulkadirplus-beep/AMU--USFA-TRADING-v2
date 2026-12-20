@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="AMU’USFA TRADING - Discipline, Strategy, Knowledge.">
+  <title>AMU’USFA TRADING™</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="crown">♛</span>
+    <div>
+      <h2>AMU’USFA <span>TRADING™</span></h2>
+      <small>DISCIPLINE • STRATEGY • KNOWLEDGE</small>
+    </div>
+  </div>
+  <button id="menuBtn" aria-label="Open menu">☰</button>
+</header>
+
+<aside id="sidebar">
+  <h3>TRADING MENU</h3>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#plans">Trading Plans</a>
+  <a href="#calculator">Risk Calculator</a>
+  <a href="#journal">Trading Journal</a>
+  <a href="#academy">SMC / ICT Academy</a>
+  <button id="languageBtn">Hausa / English</button>
+</aside>
+
+<main>
+  <section id="dashboard" class="hero">
+    <p class="gold-text">WELCOME TO YOUR TRADING SPACE</p>
+    <h1>TRADE WITH <span>DISCIPLINE.</span></h1>
+    <p>Follow • Learn • Grow</p>
+    <div class="stats">
+      <div class="stat"><small>Total Plans</small><h2 id="planCount">0</h2></div>
+      <div class="stat"><small>Journal Entries</small><h2 id="journalCount">0</h2></div>
+      <div class="stat"><small>Trading Discipline</small><h2>100%</h2></div>
+    </div>
+  </section>
+
+  <section id="plans" class="panel">
+    <h2>01. Trading Plan Creator</h2>
+    <p>Create and save your trading setup.</p>
+    <form id="planForm">
+      <label>Market / Symbol</label>
+      <select id="symbol">
+        <option>XAUUSD</option>
+        <option>EURUSD</option>
+        <option>BTCUSD</option>
+        <option>Other</option>
+      </select>
+      <label>Trade Direction</label>
+      <select id="direction">
+        <option value="BUY">BUY</option>
+        <option value="SELL">SELL</option>
+      </select>
+      <label>Entry Price</label>
+      <input id="entry" type="number" step="any" required>
+      <label>Stop Loss</label>
+      <input id="stop" type="number" step="any" required>
+      <label>Take Profit</label>
+      <input id="target" type="number" step="any" required>
+      <label>Analysis / Strategy</label>
+      <textarea id="strategy" placeholder="BOS, CHOCH, liquidity, displacement..."></textarea>
+      <button type="submit" class="gold-btn">SAVE TRADING PLAN</button>
+    </form>
+    <div id="plansList"></div>
+  </section>
+
+  <section id="calculator" class="panel">
+    <h2>02. Risk & Position Calculator</h2>
+    <p>Calculate your risk before entering a trade.</p>
+    <form id="calcForm">
+      <label>Account Balance ($)</label>
+      <input id="balance" type="number" value="100000" min="0" required>
+      <label>Risk Percentage (%)</label>
+      <input id="riskPercent" type="number" value="0.25" min="0.01" step="any" required>
+      <label>Stop Loss Distance (price units)</label>
+      <input id="slDistance" type="number" step="any" min="0.000001" required>
+      <label>Dollar value per 1.00 price move per 1.00 lot ($)</label>
+      <input id="unitValue" type="number" step="any" min="0.000001" required>
+      <button type="submit" class="gold-btn">CALCULATE RISK</button>
+    </form>
+    <div id="calcResult" class="result">Your calculation will appear here.</div>
+    <small>Verify your broker's contract size, tick value and symbol specifications before using any lot-size result.</small>
+  </section>
+
+  <section id="journal" class="panel">
+    <h2>03. Trading Journal</h2>
+    <form id="journalForm">
+      <label>Market</label>
+      <input id="journalMarket" placeholder="e.g. XAUUSD" required>
+      <label>Trade Result ($)</label>
+      <input id="journalResult" type="number" step="any" required>
+      <label>Lesson / Notes</label>
+      <textarea id="journalNotes" placeholder="What did you learn?"></textarea>
+      <button class="gold-btn" type="submit">SAVE JOURNAL</button>
+    </form>
+    <div id="journalList"></div>
+  </section>
+
+  <section id="academy" class="panel">
+    <h2>04. SMC / ICT Academy</h2>
+    <div class="lesson-grid">
+      <div class="lesson">Market Structure</div>
+      <div class="lesson">BOS & CHOCH</div>
+      <div class="lesson">Liquidity</div>
+      <div class="lesson">Order Blocks</div>
+      <div class="lesson">Fair Value Gaps</div>
+      <div class="lesson">Displacement</div>
+      <div class="lesson">POC & Volume</div>
+      <div class="lesson">Risk Management</div>
+    </div>
+    <p>Learn first. Practise on demo. Protect your capital.</p>
+  </section>
+</main>
+
+<footer>
+  <p>AMU’USFA TRADING™</p>
+  <small>DISCIPLINE • STRATEGY • KNOWLEDGE</small>
+  <p>© 2026 AMU’USFA. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

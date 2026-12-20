@@ -1,21 +1,353 @@
 
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
+:root {
+  --black: #080808;
+  --panel: #141414;
+  --gold: #d4af37;
+  --white: #f5f5f5;
+  --muted: #a5a5a5;
+  --border: #303030;
+}
 
-// Mobile navigation menu
-menuBtn.addEventListener("click", function () {
-  sidebar.classList.toggle("open");
-});
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-// Close menu after selecting a link
-const links = document.querySelectorAll("#sidebar a");
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
 
-links.forEach(function (link) {
-  link.addEventListener("click", function () {
-    sidebar.classList.remove("open");
-  });
-});
+.topbar {
+  min-height: 75px;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101010;
+  border-bottom: 1px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
 
-// Welcome message
-console.log("AMU'USFA TRADING™ is ready!");
-console.log("DISCIPLINE • STRATEGY • KNOWLEDGE");
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h2 {
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.brand h2 span,
+.gold-text,
+.hero h1 span {
+  color: var(--gold);
+}
+
+.brand small,
+footer small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.crown {
+  font-size: 35px;
+  color: var(--gold);
+}
+
+#menuBtn {
+  display: none;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 8px 13px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#sidebar {
+  position: fixed;
+  top: 75px;
+  left: 0;
+  bottom: 0;
+  width: 230px;
+  background: #101010;
+  border-right: 1px solid var(--border);
+  padding: 25px 18px;
+  overflow-y: auto;
+}
+
+#sidebar h3 {
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+#sidebar a,
+#sidebar button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  margin-bottom: 8px;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid transparent;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#sidebar a:hover,
+#sidebar button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+main {
+  margin-left: 230px;
+  padding: 35px;
+  max-width: 1500px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1d1a10, #101010 65%);
+  border: 1px solid #55451c;
+  border-radius: 14px;
+  padding: 45px 30px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  margin: 10px 0;
+}
+
+.hero > p {
+  color: var(--muted);
+}
+
+.gold-text {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.stat {
+  background: #171717;
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 9px;
+}
+
+.stat small {
+  color: var(--muted);
+}
+
+.stat h2 {
+  color: var(--gold);
+  font-size: 28px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.panel h2 {
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.panel p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  font-size: 13px;
+  color: #ddd;
+  margin-top: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px;
+  background: #090909;
+  border: 1px solid #393939;
+  border-radius: 7px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.gold-btn {
+  padding: 14px;
+  background: var(--gold);
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.gold-btn:hover {
+  background: #f0d36c;
+}
+
+.result {
+  background: #090909;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 18px;
+  margin: 18px 0;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+#plansList,
+#journalList {
+  margin-top: 20px;
+}
+
+.plan-card,
+.journal-card {
+  background: #090909;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
+.plan-card h3,
+.journal-card h3 {
+  color: var(--gold);
+}
+
+.delete-btn {
+  background: #421b1b;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.lesson {
+  padding: 18px;
+  background: #090909;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--gold);
+}
+
+footer {
+  margin-left: 230px;
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid var(--border);
+  color: var(--gold);
+}
+
+footer p {
+  margin: 5px;
+}
+
+@media (max-width: 800px) {
+  #menuBtn {
+    display: block;
+  }
+
+  #sidebar {
+    display: none;
+    width: 250px;
+    z-index: 20;
+    box-shadow: 10px 0 30px #000;
+  }
+
+  #sidebar.open {
+    display: block;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 18px;
+  }
+
+  footer {
+    margin-left: 0;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 450px) {
+  .brand h2 {
+    font-size: 15px;
+  }
+
+  .brand small {
+    font-size: 7px;
+  }
+
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}

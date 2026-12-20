@@ -1,208 +1,228 @@
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+// AMU'USFA TRADING V2
+// Trading Plans, Risk Calculator and Journal
+
+const $ = (id) => document.getElementById(id);
+
+const readData = (key) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
+  }
+};
+
+let plans = readData("amuusfa_plans");
+let journal = readData("amuusfa_journal");
+
+const saveData = () => {
+  localStorage.setItem("amuusfa_plans", JSON.stringify(plans));
+  localStorage.setItem("amuusfa_journal", JSON.stringify(journal));
+};
+
+const escapeHTML = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+
+// MOBILE MENU
+$("menuBtn")?.addEventListener("click", () => {
+  $("sidebar")?.classList.toggle("open");
+});
+
+document.querySelectorAll("#sidebar a").forEach((link) => {
+  link.addEventListener("click", () => {
+    $("sidebar")?.classList.remove("open");
+  });
+});
+
+// TRADING PLANS
+function renderPlans() {
+  $("planCount").textContent = plans.length;
+
+  $("plansList").innerHTML = plans.length
+    ? plans.map((plan) => `
+      <div class="plan-card">
+        <h3>${escapeHTML(plan.symbol)} — ${escapeHTML(plan.direction)}</h3>
+        <p>Entry: ${escapeHTML(plan.entry)}</p>
+        <p>Stop Loss: ${escapeHTML(plan.stop)}</p>
+        <p>Take Profit: ${escapeHTML(plan.target)}</p>
+        <p>Strategy: ${escapeHTML(plan.strategy || "Not specified")}</p>
+        <small>${escapeHTML(plan.date)}</small>
+        <br>
+        <button class="delete-btn" data-delete-plan="${plan.id}">
+          Delete Plan
+        </button>
+      </div>
+    `).join("")
+    : "<p>No trading plans saved yet.</p>";
 }
 
-:root {
-  --black: #08090c;
-  --panel: #14161b;
-  --gold: #d6b46a;
-  --white: #f5f2e9;
-  --muted: #a5a5a5;
-}
+$("planForm")?.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-}
+  const symbol = $("symbol").value;
+  const direction = $("direction").value;
+  const entry = Number($("entry").value);
+  const stop = Number($("stop").value);
+  const target = Number($("target").value);
+  const strategy = $("strategy").value.trim();
 
-.header {
-  min-height: 75px;
-  padding: 15px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #101115;
-  border-bottom: 1px solid #393022;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  font-size: 20px;
-  font-weight: bold;
-  color: var(--gold);
-}
-
-.logo span {
-  color: white;
-}
-
-#menuBtn {
-  display: none;
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  padding: 8px 13px;
-  border-radius: 6px;
-}
-
-.container {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  min-height: 100vh;
-}
-
-aside {
-  background: #101115;
-  border-right: 1px solid #292929;
-  padding: 30px 18px;
-}
-
-aside h3 {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-}
-
-aside a {
-  display: block;
-  color: #ccc;
-  text-decoration: none;
-  padding: 13px;
-  margin-bottom: 8px;
-  border-radius: 7px;
-}
-
-aside a:hover {
-  background: #292315;
-  color: var(--gold);
-}
-
-main {
-  padding: 45px 5%;
-  min-width: 0;
-}
-
-.gold {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-h1 {
-  font-size: clamp(32px, 5vw, 55px);
-  margin: 15px 0;
-}
-
-h1 span {
-  color: var(--gold);
-}
-
-#dashboard > p:not(.gold) {
-  color: var(--muted);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 35px;
-}
-
-.cards article {
-  background: var(--panel);
-  border: 1px solid #34302a;
-  border-radius: 12px;
-  padding: 24px;
-  transition: 0.3s;
-}
-
-.cards article:hover {
-  border-color: var(--gold);
-  transform: translateY(-4px);
-}
-
-.cards small {
-  color: var(--gold);
-  letter-spacing: 1px;
-}
-
-.cards h2 {
-  margin: 12px 0;
-  font-size: 25px;
-}
-
-.cards p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-section:not(#dashboard) {
-  margin-top: 55px;
-  padding: 25px;
-  background: var(--panel);
-  border: 1px solid #302c25;
-  border-radius: 12px;
-}
-
-section h2 {
-  color: var(--gold);
-  margin-bottom: 10px;
-}
-
-section p {
-  color: var(--muted);
-}
-
-footer {
-  margin-top: 60px;
-  padding: 25px 0;
-  border-top: 1px solid #333;
-  color: var(--gold);
-  text-align: center;
-  letter-spacing: 2px;
-  font-size: 12px;
-}
-
-footer p {
-  margin-top: 8px;
-  font-size: 10px;
-}
-
-@media (max-width: 760px) {
-  .container {
-    display: block;
+  if (![entry, stop, target].every(Number.isFinite) ||
+      entry <= 0 || stop <= 0 || target <= 0) {
+    alert("Enter valid positive prices.");
+    return;
   }
 
-  #menuBtn {
-    display: block;
+  const valid = direction === "BUY"
+    ? stop < entry && target > entry
+    : target < entry && stop > entry;
+
+  if (!valid) {
+    alert("Your Stop Loss and Take Profit do not match the trade direction.");
+    return;
   }
 
-  aside {
-    display: none;
-    border-bottom: 1px solid var(--gold);
+  plans.unshift({
+    id: Date.now(),
+    symbol,
+    direction,
+    entry,
+    stop,
+    target,
+    strategy,
+    date: new Date().toLocaleString()
+  });
+
+  saveData();
+  renderPlans();
+  event.target.reset();
+  alert("Trading plan saved successfully!");
+});
+
+// DELETE PLAN
+$("plansList")?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-delete-plan]");
+  if (!button) return;
+
+  const id = Number(button.dataset.deletePlan);
+  plans = plans.filter((plan) => plan.id !== id);
+  saveData();
+  renderPlans();
+});
+
+// RISK CALCULATOR
+$("calcForm")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const balance = Number($("balance").value);
+  const riskPercent = Number($("riskPercent").value);
+  const slDistance = Number($("slDistance").value);
+  const unitValue = Number($("unitValue").value);
+
+  if (
+    ![balance, riskPercent, slDistance, unitValue].every(Number.isFinite) ||
+    balance <= 0 ||
+    riskPercent <= 0 ||
+    riskPercent > 100 ||
+    slDistance <= 0 ||
+    unitValue <= 0
+  ) {
+    alert("Please enter valid positive numbers. Risk must not exceed 100%.");
+    return;
   }
 
-  aside.open {
-    display: block;
-  }
+  const riskMoney = balance * (riskPercent / 100);
+  const lotSize = riskMoney / (slDistance * unitValue);
 
-  main {
-    padding: 30px 5%;
-  }
+  $("calcResult").innerHTML = `
+    <h3>CALCULATION RESULT</h3>
+    <p>Account Balance: $${balance.toFixed(2)}</p>
+    <p>Risk: ${riskPercent}%</p>
+    <p>Maximum Planned Risk: $${riskMoney.toFixed(2)}</p>
+    <p>Stop Loss Distance: ${slDistance}</p>
+    <h2>Estimated Lot Size: ${lotSize.toFixed(3)}</h2>
+    <small>Confirm volume step, tick value, commission and slippage with your broker.</small>
+  `;
+});
 
-  .cards {
-    grid-template-columns: 1fr;
-  }
+// TRADING JOURNAL
+function renderJournal() {
+  $("journalCount").textContent = journal.length;
 
-  .logo {
-    font-size: 16px;
-  }
+  $("journalList").innerHTML = journal.length
+    ? journal.map((item) => `
+      <div class="journal-card">
+        <h3>${escapeHTML(item.market)}</h3>
+        <p>Result: $${Number(item.result).toFixed(2)}</p>
+        <p>Lesson: ${escapeHTML(item.notes || "No notes")}</p>
+        <small>${escapeHTML(item.date)}</small>
+        <br>
+        <button class="delete-btn" data-delete-journal="${item.id}">
+          Delete Entry
+        </button>
+      </div>
+    `).join("")
+    : "<p>No journal entries saved yet.</p>";
 }
+
+$("journalForm")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const market = $("journalMarket").value.trim();
+  const result = Number($("journalResult").value);
+  const notes = $("journalNotes").value.trim();
+
+  if (!market || !Number.isFinite(result)) {
+    alert("Please enter a valid market and trade result.");
+    return;
+  }
+
+  journal.unshift({
+    id: Date.now(),
+    market,
+    result,
+    notes,
+    date: new Date().toLocaleString()
+  });
+
+  saveData();
+  renderJournal();
+  event.target.reset();
+  alert("Journal entry saved!");
+});
+
+// DELETE JOURNAL ENTRY
+$("journalList")?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-delete-journal]");
+  if (!button) return;
+
+  const id = Number(button.dataset.deleteJournal);
+  journal = journal.filter((item) => item.id !== id);
+  saveData();
+  renderJournal();
+});
+
+// HAUSA / ENGLISH TOGGLE
+let language = "EN";
+
+$("languageBtn")?.addEventListener("click", () => {
+  language = language === "EN" ? "HA" : "EN";
+
+  $("languageBtn").textContent =
+    language === "EN" ? "Hausa / English" : "English / Hausa";
+
+  alert(language === "HA"
+    ? "An zaɓi Hausa. Za mu ƙara cikakken fassarar Hausa a gaba."
+    : "English selected.");
+});
+
+// INITIALIZE APP
+renderPlans();
+renderJournal();
+
+console.log("AMU'USFA TRADING V2 is ready.");
